@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decálogo de Buenas Prácticas — Mi Huella Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Space Grotesk',sans-serif;background:#0d1b2a;min-height:100vh;padding:3rem 1rem 4rem;color:#fff}
+.contenedor{max-width:860px;margin:0 auto}
+.header{text-align:center;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,0.1)}
+.hero-svg{margin:0 auto 1.2rem;display:block}
+.eyebrow{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.6rem}
+.titulo{font-size:26px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:0.4rem}
+.subtitulo{font-size:13px;color:rgba(255,255,255,0.45)}
+.slabel{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin:2.5rem 0 1rem 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.tarjeta{border-radius:12px;padding:1rem 1.25rem;cursor:pointer;position:relative;transition:transform 0.15s;border:none}
+.tarjeta:hover{transform:translateY(-2px)}
+.tarjeta-header{display:flex;align-items:center;gap:10px;padding-right:20px}
+.tsvg{flex-shrink:0;width:36px;height:36px;opacity:0.9}
+.info-col{flex:1;min-width:0}
+.numero{font-size:10px;font-weight:700;letter-spacing:0.08em;opacity:0.55;display:block;margin-bottom:2px}
+.regla{font-size:13px;font-weight:500;line-height:1.3;display:block}
+.explicacion{display:none;font-size:12px;line-height:1.6;margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.2);opacity:0.85}
+.tarjeta.abierta .explicacion{display:block}
+.icono-toggle{position:absolute;top:0.9rem;right:0.9rem;font-size:13px;opacity:0.4;transition:transform 0.2s;font-style:normal;line-height:1}
+.tarjeta.abierta .icono-toggle{transform:rotate(180deg);opacity:0.9}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:1rem}
+.nitem{display:flex;align-items:flex-start;gap:10px;padding:0.75rem 1rem;background:rgba(255,255,255,0.06);border-radius:8px;border:1px solid rgba(255,255,255,0.1);font-size:12px;color:rgba(255,255,255,0.8);line-height:1.4}
+.nitem svg{flex-shrink:0;margin-top:1px;opacity:0.6}
+.pie{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:11px;color:rgba(255,255,255,0.25)}
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <div class="header">
+    <svg class="hero-svg" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="40" r="38" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <circle cx="40" cy="30" r="10" fill="#85b7eb" opacity="0.9"/>
+      <path d="M22 58c0-9.94 8.06-18 18-18s18 8.06 18 18" stroke="#85b7eb" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+      <circle cx="54" cy="28" r="6" fill="#FFD166" opacity="0.85"/>
+      <path d="M54 25v3M54 31v1" stroke="#0d1b2a" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="26" cy="50" r="5" fill="#5DCAA5" opacity="0.7"/>
+      <path d="M24 50h4M26 48v4" stroke="#0d1b2a" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <p class="eyebrow">Comunidades Virtuales · Mi Huella Digital · Fase 3</p>
+    <h1 class="titulo">Decálogo de buenas prácticas<br>para tu huella digital</h1>
+    <p class="subtitulo">Haz clic en cada práctica para ver más detalles</p>
+  </div>
+
+  <p class="slabel">Decálogo</p>
+  <div class="grid" id="gd"></div>
+
+  <p class="slabel">Netiqueta</p>
+  <div class="ngrid" id="gn"></div>
+
+  <div class="pie">
+    <span>Velázquez Llanes Abdiel Nathanael · 2° IV · 2026</span>
+    <span>Escuela Preparatoria Oficial Anexa a la Normal de Los Reyes Acaquilpan</span>
+  </div>
+</div>
+
+<script>
+const colores = [
+  {bg:'#5e3a8a',txt:'#e8d5ff'},
+  {bg:'#b5451b',txt:'#ffe0d4'},
+  {bg:'#0f6e56',txt:'#c8f5e8'},
+  {bg:'#185fa5',txt:'#cce4ff'},
+  {bg:'#854f0b',txt:'#ffe9c0'},
+  {bg:'#993556',txt:'#ffd6e5'},
+  {bg:'#3b6d11',txt:'#d8f0b0'},
+  {bg:'#a32d2d',txt:'#ffd4d4'},
+  {bg:'#1d5f8a',txt:'#c8e8ff'},
+  {bg:'#4a3d1b',txt:'#f5e8c0'},
+];
+
+const svgs = [
+  `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="8" y="17" width="20" height="14" rx="3" fill="currentColor" opacity="0.25"/><path d="M12 17v-5a6 6 0 0 1 12 0v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="24" r="2.5" fill="currentColor" opacity="0.9"/><circle cx="28" cy="10" r="4" fill="currentColor" opacity="0.5"/><path d="M28 8v1.5M28 10.5V12M26 10h1.5M28.5 10H30" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+  `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="16" cy="13" r="6" fill="currentColor" opacity="0.3"/><path d="M6 30c0-5.52 4.48-10 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M24 18l6 3v5c0 2.5-2.5 4.5-6 5-3.5-.5-6-2.5-6-5v-5l6-3z" fill="currentColor" opacity="0.7"/><path d="M22 24l2 2 4-3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M18 8c-5 0-9 3.58-9 8 0 2.5 1.2 4.7 3 6.2V26h12v-3.8c1.8-1.5 3-3.7 3-6.2 0-4.42-4-8-9-8z" fill="currentColor" opacity="0.3"/><path d="M15 18v-5M21 18v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 16c-1.5 0-3 1-3 2.5S7.5 21 9 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M27 16c1.5 0 3 1 3 2.5S28.5 21 27 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="13" cy="16" r="7" stroke="currentColor" stroke-width="2" fill="none" opacity="0.5"/><path d="M18 20l10 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M25 25l2 2M22 23l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="16" r="2.5" fill="currentColor" opacity="0.9"/></svg>`,
+  `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M18 8c-4.4 0-8 3.6-8 8 0 6 8 14 8 14s8-8 8-14c0-4.4-3.6-8-8-8z" fill="currentColor" opacity="0.25"/><circle cx="18" cy="16" r="3" fill="currentColor" opacity="0.7"/><line x1="8" y1="8" x2="28" y2="28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/></svg>`,
+  `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M18 10a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v.5a6 6 0 0 1 1.7.7l.4-.4a2 2 0 0 1 2.8 0h0a2 2 0 0 1 0 2.8l-.4.4c.3.5.5 1.1.7 1.7H27a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-.5c-.2.6-.4 1.2-.7 1.7l.4.4a2 2 0 0 1 0 2.8h0a2 2 0 0 1-2.8 0l-.4-.4A6 6 0 0 1 22 26v.5a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2V26a6 6 0 0 1-1.7-.7l-.4.4a2 2 0 0 1-2.8 0h0a2 2 0 0 1 0-2.8l.4-.4A6 6 0 0 1 13 21v-.5a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2h.5c.2-.6.4-1.2.7-1.7l-.4-.4a2 2 0 0 1 0-2.8h0a2 2 0 0 1 2.8 0l.4.4A6 6 0 0 1 18 11V10z" stroke="currentColor" stroke-width="1.5" fill="currentColor" opacity="0.2"/><ellipse cx="20" cy="18.5" rx="4.5" ry="3" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.9"/><circle cx="20" cy="18.5" r="1.5" fill="currentColor" opacity="0.9"/></svg>`,
+  `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="7" y="15" width="16" height="12" rx="2" fill="currentColor" opacity="0.25"/><path d="M7 17l8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/><path d="M26 8c0 0 0 8-6 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.7"/><path d="M24 17c1 0 3 1 3 3s-2 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/><circle cx="23" cy="23" r="2" fill="currentColor" opacity="0.5"/></svg>`,
+  `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="14" cy="13" r="5" fill="currentColor" opacity="0.3"/><path d="M6 28c0-4.97 3.58-9 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="26" cy="24" r="7" fill="currentColor" opacity="0.2"/><path d="M22 24l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M18 6l3 7h7l-5.5 4.5 2 7L18 21l-6.5 3.5 2-7L8 13h7z" fill="currentColor" opacity="0.3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="27" cy="27" r="6" fill="currentColor" opacity="0.7"/><path d="M27 24.5V27l2 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="13" cy="12" r="5" fill="currentColor" opacity="0.3"/><path d="M5 26c0-4.42 3.58-8 8-8h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/><circle cx="24" cy="16" r="5" fill="currentColor" opacity="0.6"/><path d="M18 28c0-3.31 2.69-6 6-6s6 2.69 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/><line x1="19" y1="11" x2="29" y2="21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+];
+
+const decalogo = [
+  {n:"01",r:"Revisa tu privacidad regularmente",e:"Entra a la configuración de cada red social al menos una vez al mes para verificar quién puede ver tu información. Las plataformas actualizan sus políticas con frecuencia sin avisarte."},
+  {n:"02",r:"Configura tus perfiles como privados",e:"Mantén en privado las cuentas donde compartes contenido personal. Que sea público no significa que sea necesario; significa que cualquier persona en internet puede verlo."},
+  {n:"03",r:"Piensa antes de publicar",e:"Una vez que algo está en internet, es difícil eliminarlo por completo. Antes de publicar pregúntate: ¿me afectaría que esto lo viera un familiar, un maestro o un empleador?"},
+  {n:"04",r:"Usa contraseñas distintas por plataforma",e:"Si alguien obtiene la contraseña de una cuenta y usas la misma en todas, tendrá acceso a todo. Usa contraseñas diferentes y cámbialas si sospechas que algo fue comprometido."},
+  {n:"05",r:"No compartas tu ubicación en tiempo real",e:"Publicar dónde estás en este momento puede ser un riesgo de seguridad física. Comparte tus fotos de lugares después de que ya hayas salido de ahí, no mientras estás presente."},
+  {n:"06",r:"Revisa los permisos de aplicaciones de terceros",e:"Muchas apps piden acceso a tu correo, contactos o cámara aunque no lo necesiten. Revisa periódicamente qué aplicaciones están conectadas a tus cuentas y desactiva las que ya no uses."},
+  {n:"07",r:"No respondas correos sospechosos",e:"El phishing imita correos de bancos, plataformas o escuelas. Si un mensaje te pide datos personales o contraseñas, no respondas y repórtalo como spam."},
+  {n:"08",r:"Gestiona los contactos desconocidos",e:"En WhatsApp, Discord o cualquier plataforma de mensajería, no es obligatorio responder a desconocidos. Puedes bloquear y reportar sin necesidad de dar explicaciones."},
+  {n:"09",r:"Cuida tu reputación digital futura",e:"Las universidades y los empleadores buscan a los candidatos en redes sociales. Lo que publicas hoy puede afectar decisiones que se tomen sobre ti años después."},
+  {n:"10",r:"Actúa si detectas que te están suplantando",e:"Si alguien crea un perfil falso con tu nombre o tus fotos, repórtalo de inmediato a la plataforma. Documenta con capturas de pantalla antes de reportar por si el perfil es eliminado."},
+];
+
+const netiqueta = [
+  {svg:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,t:"Escribe con respeto, aunque no estés de acuerdo"},
+  {svg:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,t:"No compartas información sin verificar su fuente"},
+  {svg:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,t:"Evita escribir en mayúsculas, equivale a gritar"},
+  {svg:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,t:"Identifícate cuando sea necesario; no te ocultes detrás del anonimato para faltar el respeto"},
+  {svg:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,t:"Respeta los tiempos de respuesta ajenos"},
+  {svg:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/><line x1="3" y1="3" x2="21" y2="21"/></svg>`,t:"No publiques fotos o datos de otras personas sin su permiso"},
+];
+
+const gd = document.getElementById('gd');
+decalogo.forEach((d,i) => {
+  const c = colores[i];
+  const div = document.createElement('div');
+  div.className = 'tarjeta';
+  div.style.background = c.bg;
+  div.style.color = c.txt;
+  div.innerHTML = `
+    <span class="icono-toggle" style="color:${c.txt}">&#9662;</span>
+    <div class="tarjeta-header">
+      <div class="tsvg" style="color:${c.txt}">${svgs[i]}</div>
+      <div class="info-col">
+        <span class="numero" style="color:${c.txt}">PRÁCTICA ${d.n}</span>
+        <span class="regla" style="color:${c.txt}">${d.r}</span>
+      </div>
+    </div>
+    <div class="explicacion" style="color:${c.txt}">${d.e}</div>
+  `;
+  div.addEventListener('click',()=>div.classList.toggle('abierta'));
+  gd.appendChild(div);
+});
+
+const gn = document.getElementById('gn');
+netiqueta.forEach(n => {
+  const div = document.createElement('div');
+  div.className = 'nitem';
+  div.innerHTML = `${n.svg}<span>${n.t}</span>`;
+  gn.appendChild(div);
+});
+</script>
+</body>
+</html>
